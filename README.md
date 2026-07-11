@@ -1,4 +1,4 @@
-StudentAPI is ASP.NET Core Web API project\
+StudentAPI is ASP.NET Core Web API \
 StudentAPP is Angular Frontend\
 StudentDB is Database\
 Angular Website ScreenShot:
