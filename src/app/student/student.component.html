@@ -1,0 +1,149 @@
+<div class="container mt-4">
+
+<h2>Student CRUD</h2>
+
+<form [formGroup]="studentForm" (ngSubmit)="save()">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>Name</label>
+<input class="form-control" formControlName="name">
+
+<label>DOB</label>
+<input
+type="date"
+class="form-control"
+formControlName="dob"
+[max]="today">
+
+<label>Total Marks</label>
+<input class="form-control" formControlName="totalMarks">
+
+<label>CGPA</label>
+<input class="form-control" formControlName="cgpa">
+
+<label>Mobile</label>
+<input class="form-control" formControlName="mobile">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Address</label>
+<input class="form-control" formControlName="address">
+
+<label>Email</label>
+<input class="form-control" formControlName="email">
+
+<label>Course</label>
+<input class="form-control" formControlName="course">
+
+<label>Graduation Year</label>
+<input class="form-control" formControlName="graduationYear">
+
+<br>
+
+<button class="btn btn-success mt-3">
+
+{{editMode?'Update':'Add'}}
+
+</button>
+
+<button
+type="button"
+class="btn btn-secondary mt-3 ms-2"
+(click)="cancel()">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>DOB</th>
+
+<th>Marks</th>
+
+<th>CGPA</th>
+
+<th>Mobile</th>
+
+<th>Email</th>
+
+<th>Course</th>
+
+<th>Year</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let student of students">
+
+<td>{{student.id}}</td>
+
+<td>{{student.name}}</td>
+
+<td>{{student.dob | date}}</td>
+
+<td>{{student.totalMarks}}</td>
+
+<td>{{student.cgpa}}</td>
+
+<td>{{student.mobile}}</td>
+
+<td>{{student.email}}</td>
+
+<td>{{student.course}}</td>
+
+<td>{{student.graduationYear}}</td>
+
+<td>
+
+<button
+class="btn btn-primary btn-sm"
+(click)="edit(student.id!)">
+
+Edit
+
+</button>
+
+<button
+class="btn btn-danger btn-sm ms-2"
+(click)="delete(student.id!)">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
